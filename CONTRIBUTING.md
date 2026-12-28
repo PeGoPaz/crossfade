@@ -27,6 +27,7 @@ You need Node.js 22.6 or newer. Development needs no build step: Node runs the T
 ```bash
 npm install         # TypeScript and Node's type definitions, then npm run build
 npm test            # the tests, with node:test
+npm run coverage    # the tests again, with a table of the lines in src/ they reach
 npm run typecheck   # tsc, without writing any files
 npm run crossfade -- help   # the crossfade command, run from the source
 npm run build       # compiles src/ to plain JavaScript in dist/
@@ -34,7 +35,7 @@ npm run build       # compiles src/ to plain JavaScript in dist/
 
 The installed `crossfade` command runs `dist/`, so it needs neither TypeScript nor a recent Node.js flag. `npm install` builds it. To try your copy as the installed command, run `npm install --global .` in it: that links the command to your copy, so run `npm run build` again after a change.
 
-CI runs the type check and the tests on Node.js 22 and on the newest LTS for every push and pull request, then packs crossfade, installs it the way a user would and runs the command.
+CI runs the type check and the tests on Node.js 22 and on the newest LTS for every push and pull request, shows the test coverage in the summary of the run, then packs crossfade, installs it the way a user would and runs the command.
 
 Code lives in `src/`, tests in `test/`, one test file per module: `src/text.ts` is tested by `test/text.test.ts`.
 

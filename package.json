@@ -21,6 +21,7 @@
     "build": "tsc -p tsconfig.build.json",
     "prepare": "npm run build",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"test/**/*.test.ts\"",
+    "coverage": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test --test-reporter=spec --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" \"test/**/*.test.ts\"",
     "typecheck": "tsc",
     "check": "biome check src test",
     "format": "biome check --write src test"

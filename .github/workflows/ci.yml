@@ -25,6 +25,18 @@ jobs:
       - run: npm run typecheck
       - run: npm run check
       - run: npm test
+      # Once is enough for coverage. The table goes to the summary of the run.
+      - name: Coverage
+        if: matrix.node == 26
+        shell: bash
+        run: |
+          npm run coverage | tee "$RUNNER_TEMP/coverage.txt"
+          {
+            echo '### Test coverage'
+            echo '```'
+            sed -n '/start of coverage report/,/end of coverage report/p' "$RUNNER_TEMP/coverage.txt" | sed '1d; $d; s/^ℹ //'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       # Install the package the way a user would, and run the command.
       - run: npm pack
       - run: npm install --global ./crossfade-*.tgz
